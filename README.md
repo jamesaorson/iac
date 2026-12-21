@@ -22,7 +22,7 @@ bootstrap/           private DigitalOcean Spaces state bucket script and recover
 - Ubuntu 24.04 x64 Droplet (`main`, `s-1vcpu-2gb`, `nyc3`) with monitoring enabled
 - Dedicated VPC (`10.200.0.0/20`)
 - Static Reserved IP (`prevent_destroy = true`)
-- Cloud Firewall allowing inbound TCP `22` (SSH) and explicit outbound TCP/UDP/ICMP
+- Cloud Firewall allowing inbound TCP `22` (SSH), `80` (HTTP), and `443` (HTTPS), plus explicit outbound TCP/UDP/ICMP
 - Porkbun DNS management via `jianyuan/porkbun` (`digitalocean/main/dns.tf`)
 
 Cloud-init creates the non-root sudo user `jamesaorson`, copies the authorized SSH key, disables SSH
