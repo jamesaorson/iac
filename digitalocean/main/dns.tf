@@ -453,29 +453,11 @@ locals {
       ttl       = 300
     }
 
-    # ursinia.net (5 records)
+    # ursinia.net (2 records)
     "ursinia.net/@/A" = {
       domain  = "ursinia.net"
       type    = "A"
-      content = "185.199.108.153"
-      ttl     = 600
-    }
-    "ursinia.net/@/A/185.199.109.153" = {
-      domain  = "ursinia.net"
-      type    = "A"
-      content = "185.199.109.153"
-      ttl     = 600
-    }
-    "ursinia.net/@/A/185.199.110.153" = {
-      domain  = "ursinia.net"
-      type    = "A"
-      content = "185.199.110.153"
-      ttl     = 600
-    }
-    "ursinia.net/@/A/185.199.111.153" = {
-      domain  = "ursinia.net"
-      type    = "A"
-      content = "185.199.111.153"
+      content = module.droplet.public_ip_address
       ttl     = 600
     }
     "ursinia.net/www/CNAME" = {
@@ -510,12 +492,14 @@ resource "porkbun_domain_nameservers" "daybreak_dad" {
   ]
 }
 
-resource "porkbun_dnssec_record" "daybreak_dad" {
-  domain      = "daybreak.dad"
-  key_tag     = "11446"
-  alg         = "8"
-  digest_type = "2"
-  digest      = "5F1EEC9A342BE721C6E23FBFB24377C0BB8A4A49D2115EFA061C5C90A2818B03"
+# Porkbun cleared daybreak.dad's stale DS 11446 when updateNs ran, and its old
+# Google Domains nameservers return REFUSED. Forget from state without recreating.
+removed {
+  from = porkbun_dnssec_record.daybreak_dad
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "porkbun_url_forward" "schmeide_com" {
