@@ -238,13 +238,13 @@ stack-required:
 do-auth:
 	$(load_dotenv)
 	missing=()
-	for var in DIGITALOCEAN_TOKEN SPACES_ACCESS_KEY_ID SPACES_SECRET_ACCESS_KEY; do
+	for var in DIGITALOCEAN_TOKEN SPACES_ACCESS_KEY_ID SPACES_SECRET_ACCESS_KEY PORKBUN_API_KEY PORKBUN_SECRET_KEY; do
 		if [[ -z "$${!var:-}" ]]; then
 			missing+=("$$var")
 		fi
 	done
 	if (( $${#missing[@]} > 0 )); then
-		echo "Error: missing DigitalOcean environment variable(s): $${missing[*]}" >&2
+		echo "Error: missing required environment variable(s): $${missing[*]}" >&2
 		echo "  Copy .env.template to .env and fill in the values, or export them." >&2
 		exit 1
 	fi

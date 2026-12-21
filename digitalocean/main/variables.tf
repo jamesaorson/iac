@@ -45,3 +45,17 @@ variable "allowed_ssh_cidrs" {
   type        = list(string)
   default     = ["0.0.0.0/0", "::/0"]
 }
+
+variable "porkbun_dns_records" {
+  description = "Map of Porkbun DNS records keyed by a stable identifier. Records can also be declared directly as porkbun_dns_record resources in dns.tf."
+  type = map(object({
+    domain    = string
+    subdomain = optional(string)
+    type      = string
+    content   = string
+    ttl       = optional(number)
+    priority  = optional(number)
+    notes     = optional(string)
+  }))
+  default = {}
+}

@@ -1,7 +1,8 @@
 # Terraform Coding Standards
 
-This repository manages personal DigitalOcean infrastructure using Terraform (`digitalocean`
-provider), with remote state in a private, versioned DigitalOcean Space (`jamesaorson-tfstate`).
+This repository manages personal DigitalOcean and Porkbun DNS infrastructure using Terraform
+(`digitalocean` and `jianyuan/porkbun` providers), with remote state in a private, versioned
+DigitalOcean Space (`jamesaorson-tfstate`).
 
 ## General guidance
 
@@ -64,6 +65,11 @@ Copy `.env.template` to `.env` (gitignored) and populate:
 - `DIGITALOCEAN_TOKEN` — custom-scoped Personal Access Token
 - `SPACES_ACCESS_KEY_ID` — Full Access Spaces access key
 - `SPACES_SECRET_ACCESS_KEY` — matching Spaces secret key
+- `PORKBUN_API_KEY` — Porkbun API key (`pk1_...`)
+- `PORKBUN_SECRET_KEY` — matching Porkbun secret API key (`sk1_...`)
+
+For Porkbun, enable **API Access** per domain in Porkbun Domain Management so `jianyuan/porkbun` can
+read and update records in `digitalocean/main/dns.tf`.
 
 Both the Makefile and `bootstrap/digitalocean-state.bash` read `.env` safely line-by-line without
 `source`/`eval` and without overwriting variables already set in the environment. The Makefile maps
@@ -83,9 +89,9 @@ Four workflows live in `.github/workflows/`:
 | `apply.yml` | push to `main`, manual | Plans and applies in one job using `production` environment secrets |
 | `codeql.yml` | PR to `main`, push to `main`, weekly, manual | CodeQL on `actions` only (workflows; CodeQL has no HCL analyzer) |
 
-`plan.yml` and `apply.yml` read `DIGITALOCEAN_TOKEN`, `SPACES_ACCESS_KEY_ID`, and
-`SPACES_SECRET_ACCESS_KEY` from the `production` GitHub environment. DigitalOcean does not offer
-native GitHub Actions OIDC federation.
+`plan.yml` and `apply.yml` read `DIGITALOCEAN_TOKEN`, `SPACES_ACCESS_KEY_ID`,
+`SPACES_SECRET_ACCESS_KEY`, `PORKBUN_API_KEY`, and `PORKBUN_SECRET_KEY` from the `production`
+GitHub environment. DigitalOcean does not offer native GitHub Actions OIDC federation.
 
 Never upload a planfile as a workflow artifact: it embeds configuration and state, and artifacts in
 a public repo can be downloaded by any signed-in GitHub user.

@@ -1,6 +1,6 @@
 # iac
 
-Personal DigitalOcean infrastructure managed with Terraform.
+Personal DigitalOcean and Porkbun DNS infrastructure managed with Terraform.
 
 See [AGENTS.md](AGENTS.md) for coding standards, Makefile rules, and CI conventions.
 
@@ -23,6 +23,7 @@ bootstrap/           private DigitalOcean Spaces state bucket script and recover
 - Dedicated VPC (`10.200.0.0/20`)
 - Static Reserved IP (`prevent_destroy = true`)
 - Cloud Firewall allowing inbound TCP `22` (SSH) and explicit outbound TCP/UDP/ICMP
+- Porkbun DNS management via `jianyuan/porkbun` (`digitalocean/main/dns.tf`)
 
 Cloud-init creates the non-root sudo user `jamesaorson`, copies the authorized SSH key, disables SSH
 password authentication and interactive auth, sets `PermitRootLogin prohibit-password`, and installs
@@ -42,13 +43,14 @@ for `.ONESHELL:`).
 
 ### 1. Configure local credentials
 
-Copy `.env.template` to `.env` (gitignored) and populate your DigitalOcean credentials:
+Copy `.env.template` to `.env` (gitignored) and populate your DigitalOcean and Porkbun credentials:
 
 ```bash
 cp .env.template .env
 ```
 
-See `.env.template` for links and recommended custom PAT scopes.
+See `.env.template` for links and recommended custom PAT scopes. For Porkbun, also enable **API Access**
+per domain in Porkbun Domain Management.
 
 ### 2. Bootstrap the remote state Space (once)
 
@@ -71,8 +73,8 @@ gmake check
 ### 4. Apply through CI
 
 Push or merge to `main`. `.github/workflows/apply.yml` plans and applies in a single job using the
-`production` environment secrets (`DIGITALOCEAN_TOKEN`, `SPACES_ACCESS_KEY_ID`, and
-`SPACES_SECRET_ACCESS_KEY`).
+`production` environment secrets (`DIGITALOCEAN_TOKEN`, `SPACES_ACCESS_KEY_ID`,
+`SPACES_SECRET_ACCESS_KEY`, `PORKBUN_API_KEY`, and `PORKBUN_SECRET_KEY`).
 
 ## Connecting to the Droplet
 
