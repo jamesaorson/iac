@@ -25,7 +25,7 @@ variable "operator_ssh_public_key" {
 variable "droplet_name" {
   description = "Hostname and resource prefix for the main Droplet."
   type        = string
-  default     = "main"
+  default     = "ursinia"
 }
 
 variable "droplet_size" {
