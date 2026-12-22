@@ -19,7 +19,7 @@ bootstrap/           private DigitalOcean Spaces state bucket script and recover
 
 - Dedicated operator SSH key (`~/.ssh/id_jamesaorson_do.pub`)
 - DigitalOcean Project (`jamesaorson`)
-- Ubuntu 24.04 x64 Droplet (`main`, `s-1vcpu-2gb`, `nyc3`) with monitoring enabled
+- Ubuntu 24.04 x64 Droplet (`ursinia`, `s-1vcpu-2gb`, `nyc3`) with monitoring enabled
 - Dedicated VPC (`10.200.0.0/20`)
 - Static Reserved IP (`prevent_destroy = true`)
 - Cloud Firewall allowing inbound TCP `22` (SSH), `80` (HTTP), and `443` (HTTPS), plus explicit outbound TCP/UDP/ICMP
