@@ -42,80 +42,6 @@ locals {
       ttl       = 600
     }
 
-    # exokomodo.com (11 records)
-    "exokomodo.com/@/A/185.199.108.153" = {
-      domain  = "exokomodo.com"
-      type    = "A"
-      content = "185.199.108.153"
-      ttl     = 600
-    }
-    "exokomodo.com/@/A/185.199.109.153" = {
-      domain  = "exokomodo.com"
-      type    = "A"
-      content = "185.199.109.153"
-      ttl     = 600
-    }
-    "exokomodo.com/@/A/185.199.110.153" = {
-      domain  = "exokomodo.com"
-      type    = "A"
-      content = "185.199.110.153"
-      ttl     = 600
-    }
-    "exokomodo.com/@/A/185.199.111.153" = {
-      domain  = "exokomodo.com"
-      type    = "A"
-      content = "185.199.111.153"
-      ttl     = 600
-    }
-    "exokomodo.com/drakon/CNAME" = {
-      domain    = "exokomodo.com"
-      subdomain = "drakon"
-      type      = "CNAME"
-      content   = "exokomodo.github.io"
-      ttl       = 600
-    }
-    "exokomodo.com/edu/CNAME" = {
-      domain    = "exokomodo.com"
-      subdomain = "edu"
-      type      = "CNAME"
-      content   = "exokomodo.github.io"
-      ttl       = 600
-    }
-    "exokomodo.com/komodo-docs/CNAME" = {
-      domain    = "exokomodo.com"
-      subdomain = "komodo-docs"
-      type      = "CNAME"
-      content   = "exokomodo.github.io"
-      ttl       = 600
-    }
-    "exokomodo.com/services.edu/CNAME" = {
-      domain    = "exokomodo.com"
-      subdomain = "services.edu"
-      type      = "CNAME"
-      content   = "edu-wfzrb.ondigitalocean.app"
-      ttl       = 600
-    }
-    "exokomodo.com/www/CNAME" = {
-      domain    = "exokomodo.com"
-      subdomain = "www"
-      type      = "CNAME"
-      content   = "exokomodo.github.io"
-      ttl       = 600
-    }
-    "exokomodo.com/@/TXT/clojars" = {
-      domain  = "exokomodo.com"
-      type    = "TXT"
-      content = "clojars exokomodo"
-      ttl     = 600
-    }
-    "exokomodo.com/_github-pages-challenge-exokomodo/TXT" = {
-      domain    = "exokomodo.com"
-      subdomain = "_github-pages-challenge-exokomodo"
-      type      = "TXT"
-      content   = "7dab258a56d3ec84c197e4e4b80b66"
-      ttl       = 600
-    }
-
     # jamesaorson.net (2 records)
     "jamesaorson.net/@/ALIAS" = {
       domain  = "jamesaorson.net"
@@ -480,6 +406,72 @@ resource "porkbun_dns_record" "this" {
   ttl       = try(each.value.ttl, null)
   priority  = try(each.value.priority, null)
   notes     = try(each.value.notes, null)
+}
+
+# exokomodo.com DNS is no longer managed here. Forget its records from state without destroying
+# the live ones. `removed` rejects instance keys, so move them to their own address first.
+# These blocks can be deleted once applied.
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/@/A/185.199.108.153"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/@/A/185.199.108.153"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/@/A/185.199.109.153"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/@/A/185.199.109.153"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/@/A/185.199.110.153"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/@/A/185.199.110.153"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/@/A/185.199.111.153"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/@/A/185.199.111.153"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/drakon/CNAME"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/drakon/CNAME"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/edu/CNAME"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/edu/CNAME"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/komodo-docs/CNAME"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/komodo-docs/CNAME"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/services.edu/CNAME"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/services.edu/CNAME"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/www/CNAME"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/www/CNAME"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/@/TXT/clojars"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/@/TXT/clojars"]
+}
+
+moved {
+  from = porkbun_dns_record.this["exokomodo.com/_github-pages-challenge-exokomodo/TXT"]
+  to   = porkbun_dns_record.exokomodo_com["exokomodo.com/_github-pages-challenge-exokomodo/TXT"]
+}
+
+removed {
+  from = porkbun_dns_record.exokomodo_com
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "porkbun_domain_nameservers" "daybreak_dad" {
