@@ -122,7 +122,7 @@ locals {
       ttl       = 600
     }
 
-    # poggers.lol (9 records)
+    # poggers.lol (7 records)
     "poggers.lol/frontdoor/A" = {
       domain    = "poggers.lol"
       subdomain = "frontdoor"
@@ -162,20 +162,6 @@ locals {
       subdomain = "lol"
       type      = "CNAME"
       content   = "jamesaorson.github.io"
-      ttl       = 600
-    }
-    "poggers.lol/quark/CNAME" = {
-      domain    = "poggers.lol"
-      subdomain = "quark"
-      type      = "CNAME"
-      content   = "frontdoor.poggers.lol"
-      ttl       = 600
-    }
-    "poggers.lol/shed/CNAME" = {
-      domain    = "poggers.lol"
-      subdomain = "shed"
-      type      = "CNAME"
-      content   = "frontdoor.poggers.lol"
       ttl       = 600
     }
     "poggers.lol/www/CNAME" = {
