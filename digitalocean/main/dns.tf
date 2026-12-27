@@ -1,7 +1,7 @@
 # Porkbun DNS records and domain settings managed as infrastructure-as-code via jianyuan/porkbun.
 #
 # Porkbun's 4 built-in apex *.porkbun.com NS records per domain are omitted.
-# Porkbun email forwarding rules (schmeide.com, openlxx.org) are intentionally omitted because
+# Porkbun email forwarding rules (schmeide.com) are intentionally omitted because
 # this repository is public and forwarding targets are private email addresses.
 #
 # Enable "API Access" per domain in Porkbun Domain Management before planning or applying.
@@ -69,56 +69,6 @@ locals {
       subdomain = "*"
       type      = "CNAME"
       content   = "papa.ursinia.net"
-      ttl       = 600
-    }
-
-    # openlxx.org (5 records)
-    "openlxx.org/@/A" = {
-      domain  = "openlxx.org"
-      type    = "A"
-      content = "138.197.233.101"
-      ttl     = 600
-    }
-    "openlxx.org/www/A" = {
-      domain    = "openlxx.org"
-      subdomain = "www"
-      type      = "A"
-      content   = "138.197.233.101"
-      ttl       = 600
-    }
-    "openlxx.org/@/MX/fwd1.porkbun.com" = {
-      domain   = "openlxx.org"
-      type     = "MX"
-      content  = "fwd1.porkbun.com"
-      priority = 10
-      ttl      = 600
-    }
-    "openlxx.org/@/MX/fwd2.porkbun.com" = {
-      domain   = "openlxx.org"
-      type     = "MX"
-      content  = "fwd2.porkbun.com"
-      priority = 20
-      ttl      = 600
-    }
-    "openlxx.org/@/TXT/spf" = {
-      domain  = "openlxx.org"
-      type    = "TXT"
-      content = "v=spf1 include:_spf.porkbun.com ~all"
-      ttl     = 600
-    }
-
-    # openseptuagint.org (2 records)
-    "openseptuagint.org/@/ALIAS" = {
-      domain  = "openseptuagint.org"
-      type    = "ALIAS"
-      content = "openlxx.org"
-      ttl     = 600
-    }
-    "openseptuagint.org/www/ALIAS" = {
-      domain    = "openseptuagint.org"
-      subdomain = "www"
-      type      = "ALIAS"
-      content   = "www.openlxx.org"
       ttl       = 600
     }
 
@@ -454,6 +404,60 @@ moved {
 
 removed {
   from = porkbun_dns_record.exokomodo_com
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+# openlxx.org and openseptuagint.org DNS are now managed in another repository. Forget their records
+# from state without destroying the live ones, using the same move-then-remove approach as above.
+# These blocks can be deleted once applied.
+moved {
+  from = porkbun_dns_record.this["openlxx.org/@/A"]
+  to   = porkbun_dns_record.openlxx_org["openlxx.org/@/A"]
+}
+
+moved {
+  from = porkbun_dns_record.this["openlxx.org/www/A"]
+  to   = porkbun_dns_record.openlxx_org["openlxx.org/www/A"]
+}
+
+moved {
+  from = porkbun_dns_record.this["openlxx.org/@/MX/fwd1.porkbun.com"]
+  to   = porkbun_dns_record.openlxx_org["openlxx.org/@/MX/fwd1.porkbun.com"]
+}
+
+moved {
+  from = porkbun_dns_record.this["openlxx.org/@/MX/fwd2.porkbun.com"]
+  to   = porkbun_dns_record.openlxx_org["openlxx.org/@/MX/fwd2.porkbun.com"]
+}
+
+moved {
+  from = porkbun_dns_record.this["openlxx.org/@/TXT/spf"]
+  to   = porkbun_dns_record.openlxx_org["openlxx.org/@/TXT/spf"]
+}
+
+removed {
+  from = porkbun_dns_record.openlxx_org
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+moved {
+  from = porkbun_dns_record.this["openseptuagint.org/@/ALIAS"]
+  to   = porkbun_dns_record.openseptuagint_org["openseptuagint.org/@/ALIAS"]
+}
+
+moved {
+  from = porkbun_dns_record.this["openseptuagint.org/www/ALIAS"]
+  to   = porkbun_dns_record.openseptuagint_org["openseptuagint.org/www/ALIAS"]
+}
+
+removed {
+  from = porkbun_dns_record.openseptuagint_org
 
   lifecycle {
     destroy = false
